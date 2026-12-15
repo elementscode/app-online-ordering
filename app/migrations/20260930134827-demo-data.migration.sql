@@ -1,8 +1,8 @@
 -- demo data: the owner, one kitchen account, the menu and a lunch rush
 
 insert into users (email, name, passwordHash, role) values
-  ('owner@orderhatch.test', 'Rosa Méndez', crypt('hatch-owner', genSalt('bf', 12)), 'owner'),
-  ('kitchen@orderhatch.test', 'Luis Ortega', crypt('hatch-kitchen', genSalt('bf', 12)), 'staff');
+  ('owner@example.com', 'Rosa Méndez', crypt('demo-owner', genSalt('bf', 12)), 'owner'),
+  ('kitchen@example.com', 'Luis Ortega', crypt('demo-kitchen', genSalt('bf', 12)), 'staff');
 
 insert into categories (name, blurb, position) values
   ('Tacos', 'Corn tortillas pressed to order, onion, cilantro.', 1),

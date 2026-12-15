@@ -76,7 +76,7 @@ interface Details {
   busy: boolean;
 }
 
-const CART_KEY = "orderhatch-cart";
+const CART_KEY = "online-ordering-cart";
 
 function subtotal(cart: Cart): number {
   return cart.lines.reduce((sum, l) => sum + l.unitCents * l.quantity, 0);

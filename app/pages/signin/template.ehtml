@@ -26,8 +26,8 @@ interface DemoAccount {
 
 /** The seeded accounts, shown on the page so anyone can try both sides. */
 const DEMO_ACCOUNTS: DemoAccount[] = [
-  { id: "owner", label: "Owner", role: "Menu, hours, today's orders and revenue", email: "owner@orderhatch.test", password: "hatch-owner" },
-  { id: "kitchen", label: "Kitchen staff", role: "Kitchen display and sold-out items", email: "kitchen@orderhatch.test", password: "hatch-kitchen" },
+  { id: "owner", label: "Owner", role: "Menu, hours, today's orders and revenue", email: "owner@example.com", password: "demo-owner" },
+  { id: "kitchen", label: "Kitchen staff", role: "Kitchen display and sold-out items", email: "kitchen@example.com", password: "demo-kitchen" },
 ];
 
 function onSubmit(form: SigninForm) {

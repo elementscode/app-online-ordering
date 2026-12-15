@@ -1,19 +1,49 @@
 {
-  "base": "http://localhost:4134",
-  "out": "/Users/cmather/elements/projects/demos/_shots/online-ordering",
-  "debugPort": 9434,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
-    { "goto": "/signin" },
-    { "type": "input[name=email]", "text": "owner@orderhatch.test" },
-    { "type": "input[name=password]", "text": "hatch-owner" },
-    { "click": "button[type=submit]", "settle": 2500 },
-    { "goto": "/kitchen", "settle": 2500 },
-    { "shot": "kitchen" },
-    { "goto": "/admin", "settle": 3000 },
-    { "shot": "today" },
-    { "goto": "/", "settle": 3000 },
-    { "shot": "order-page" },
-    { "goto": "/admin/menu", "settle": 2500 },
-    { "shot": "menu" }
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "owner@example.com"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo-owner"
+    },
+    {
+      "click": "button[type=submit]",
+      "settle": 2500
+    },
+    {
+      "goto": "/kitchen",
+      "settle": 2500
+    },
+    {
+      "shot": "kitchen"
+    },
+    {
+      "goto": "/admin",
+      "settle": 3000
+    },
+    {
+      "shot": "today"
+    },
+    {
+      "goto": "/",
+      "settle": 3000
+    },
+    {
+      "shot": "order-page"
+    },
+    {
+      "goto": "/admin/menu",
+      "settle": 2500
+    },
+    {
+      "shot": "menu"
+    }
   ]
 }
