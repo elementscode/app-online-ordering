@@ -1,0 +1,86 @@
+{
+  "app": "orderhatch",
+  "slug": "online-ordering",
+  "name": "Online Ordering",
+  "kind": "online ordering system",
+  "lede": "An open source online ordering system for a restaurant, with a pickup menu, card checkout, a kitchen board and a sales dashboard. You customize the online ordering system with your AI agent as your restaurant's needs change.",
+  "features": [
+    {
+      "title": "Order page",
+      "text": "Customers browse the menu by category, choose options for each dish and add dishes to a cart. They pick up as soon as possible or at a time slot from the day's hours."
+    },
+    {
+      "title": "Card checkout",
+      "text": "Customers pay by card with Stripe before the order reaches the kitchen. The server prices the cart from the database, so the browser cannot change a price."
+    },
+    {
+      "title": "Order status",
+      "text": "Each customer gets a status page for the order, from received to ready for pickup, with the pickup time and the restaurant's address."
+    },
+    {
+      "title": "Kitchen board",
+      "text": "Kitchen staff see paid orders in New, Preparing and Ready columns with a timer on each. A staff member moves an order to the next column with one button, or undoes the move."
+    },
+    {
+      "title": "Sold-out items",
+      "text": "Staff mark a dish sold out for the rest of the day. The order page stops offering the dish, and the dish returns the next day."
+    },
+    {
+      "title": "Menu and hours",
+      "text": "The owner adds and edits dishes, prices and photos, hides dishes, and sets the opening hours for each day. A change appears on the order page after the owner saves it."
+    }
+  ],
+  "shots": [
+    {
+      "key": "order-page",
+      "label": "Order page",
+      "text": "The pickup menu a customer sees, with dish photos, prices and the customer's cart."
+    },
+    {
+      "key": "kitchen",
+      "label": "Kitchen board",
+      "text": "Paid orders in the New, Preparing and Ready columns, each with its items, pickup time and a timer."
+    },
+    {
+      "key": "today",
+      "label": "Today",
+      "text": "The owner's dashboard with revenue, order count, average order, revenue by hour, top items and a table of today's orders."
+    },
+    {
+      "key": "menu",
+      "label": "Menu editor",
+      "text": "The owner's list of dishes by category, each with its photo, description and price, and buttons to add or edit a dish."
+    }
+  ],
+  "requests": [
+    "Add a tip option at checkout with 15, 18 and 20 percent buttons.",
+    "Text the customer when their order moves to Ready.",
+    "Add a promo code field at checkout that takes a percentage off the order."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Orders and menu items update on the kitchen board, the dashboard and the order page when anyone changes them."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "The owner and the kitchen staff sign in with their own accounts, and the owner pages are closed to kitchen staff."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends the receipt after an order is paid."
+    },
+    {
+      "title": "Email",
+      "text": "The receipt email lists the items, the total and the pickup details."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to price a cart, start checkout, sign in and save the opening hours."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample menu, orders and hours, and the build applies each file."
+    }
+  ]
+}

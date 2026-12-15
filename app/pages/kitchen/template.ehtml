@@ -90,7 +90,7 @@ function onTicketInsert(e: { target: Element }, loadedAt: Date, ticket: Ticket) 
   private loadedAt: Date = new Date(),
 ) oninit={() => setInterval(() => onTick(now), 1000)}>
   <head>
-    <title>Kitchen · orderhatch</title>
+    <title>Kitchen · Online Ordering</title>
     <meta name="description" content="Kitchen display">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

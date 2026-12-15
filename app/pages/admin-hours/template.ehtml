@@ -73,7 +73,7 @@ function onSave(days: Day[], state: { error: string; busy: boolean }): Day[] {
   private state: { error: string; busy: boolean } = { error: "", busy: false },
 )>
   <head>
-    <title>Hours · orderhatch</title>
+    <title>Hours · Online Ordering</title>
     <meta name="description" content="Opening hours.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

@@ -22,7 +22,7 @@ function soldOutCount(menu: LiveView<MenuItem>): number {
 
 <html lang="en" class="page-kitchen-sold-out" data-theme="dark" (menu: LiveView<MenuItem>, categories: Category[])>
   <head>
-    <title>Sold out · orderhatch</title>
+    <title>Sold out · Online Ordering</title>
     <meta name="description" content="Mark items sold out for the day.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

@@ -116,7 +116,7 @@ function itemSummary(order: Ticket): string {
 
 <html lang="en" class="page-admin" (orders: LiveView<Ticket>)>
   <head>
-    <title>Today · orderhatch</title>
+    <title>Today · Online Ordering</title>
     <meta name="description" content="Today's orders and revenue.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

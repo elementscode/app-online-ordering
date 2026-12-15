@@ -1,104 +1,33 @@
-![Online ordering with a kitchen display, built by Claude Code on Elements: the menu with photos and prices for street tacos, fish tacos, shrimp tacos and a taco sampler, beside a cart with options, quantities and a total.](https://elements.dev/demos/01a0f44c-eff4-72bd-8850-b62e0d56b6cd/poster?v=2cdefae254ce)
+![Online Ordering: The pickup menu a customer sees, with dish photos, prices and the customer's cart.](.github/online-ordering.png)
 
-# Build your own online ordering system
+# Online Ordering
 
-This repo is an finished online ordering system, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source online ordering system for a restaurant, with a pickup menu, card checkout, a kitchen board and a sales dashboard. Use the online ordering system as it is, or ask an AI agent such as Claude Code for each change your restaurant needs.
 
-A photo menu, card checkout and a live order status page, plus a kitchen board with ticket timers and sold-out toggles. The [demo page](https://elements.dev/demos/01a0f44c-eff4-72bd-8850-b62e0d56b6cd) has the prompt that built this app. The source is MIT licensed.
+**[Run the online ordering system on your machine](https://elements.dev/apps/online-ordering)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Order page.** Customers browse the menu by category, choose options for each dish and add dishes to a cart. They pick up as soon as possible or at a time slot from the day's hours.
+- **Card checkout.** Customers pay by card with Stripe before the order reaches the kitchen. The server prices the cart from the database, so the browser cannot change a price.
+- **Order status.** Each customer gets a status page for the order, from received to ready for pickup, with the pickup time and the restaurant's address.
+- **Kitchen board.** Kitchen staff see paid orders in New, Preparing and Ready columns with a timer on each. A staff member moves an order to the next column with one button, or undoes the move.
+- **Sold-out items.** Staff mark a dish sold out for the rest of the day. The order page stops offering the dish, and the dish returns the next day.
+- **Menu and hours.** The owner adds and edits dishes, prices and photos, hides dishes, and sets the opening hours for each day. A change appears on the order page after the owner saves it.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the online ordering system with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=orderhatch&scaffold=demo-orderhatch" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This online ordering system is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Orders and menu items update on the kitchen board, the dashboard and the order page when anyone changes them.
+- **Sign-in and sessions.** The owner and the kitchen staff sign in with their own accounts, and the owner pages are closed to kitchen staff.
+- **Jobs.** A background job sends the receipt after an order is paid.
+- **Email.** The receipt email lists the items, the total and the pickup details.
+- **RPC functions.** The browser calls server functions directly to price a cart, start checkout, sign in and save the opening hours.
+- **Migrations.** SQL files define the tables and the sample menu, orders and hours, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=orderhatch&scaffold=demo-orderhatch" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create orderhatch -scaffold=elementscode/demo-orderhatch
-cd orderhatch
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-orderhatch -scaffold=elementscode/demo-orderhatch
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## Payments
-
-Without a Stripe key, payments run through the app's built-in test checkout:
-the pay button opens a page with the order, the total and one Pay button, and
-paying it sends the order to the kitchen and emails the receipt exactly as a
-card payment does. No card details are asked for. For real Stripe Checkout,
-create a free sandbox at
-[dashboard.stripe.com/register](https://dashboard.stripe.com/register) and add
-its secret key as `STRIPE_SECRET_KEY` in `config/env/development.env`; the
-same button then goes to Stripe, and card 4242 4242 4242 4242 pays. In
-development an order goes to the kitchen when Stripe sends the customer back,
-so no webhook is needed. Production requires the key (the build and the app
-both refuse to run without it) and registers its own Stripe webhook the first
-time a customer checks out.
-
-## How it's built
-
-Orderhatch needed card checkout, a kitchen board that fills as orders are paid, a live status page for each customer, email receipts, and sold-out items that update on every screen. Each of those is a part of Elements, so the agent spent its 28 minutes on the taqueria app itself.
-
-- **A live kitchen board.** Orders are a LiveTable, so a paid order appears on the kitchen display the moment it lands, a tap moves the ticket between columns, and the customer's status page moves from received to preparing to ready with it.
-
-- **Live sold-out items.** The menu is a LiveTable too. Kitchen staff mark an item sold out, it comes back at the end of the business day, and every customer's menu shows it at once.
-
-- **Card checkout.** Placing an order is one `@rpc` call that prices the cart on the server, holds the order off the board and sends the customer to Stripe. The order moves to the kitchen once whether the return page or Stripe's webhook arrives first. Without a Stripe key, a test checkout inside the app records the payment through the same function, and production registers its own webhook.
-
-- **Email receipts.** The payment and the receipt job are recorded in one transaction, and the job emails the receipt.
-
-- **Data from SQL files.** Migrations define the app and seed the owner, a staff account, twenty items in five categories with photos and options, opening hours, and a lunch rush of seventeen orders timed from when the seed runs.
-
-- **Sessions and roles.** Kitchen pages check for staff and the owner's pages check for the owner.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

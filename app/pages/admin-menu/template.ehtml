@@ -116,7 +116,7 @@ function onDelete(menu: LiveView<MenuItem>, draft: Draft, item: MenuItem) {
   private draft: Draft = emptyDraft(),
 )>
   <head>
-    <title>Menu · orderhatch</title>
+    <title>Menu · Online Ordering</title>
     <meta name="description" content="Edit the menu.">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
